@@ -1,0 +1,68 @@
+
+{
+  "name": "leo-desktop-pet",
+  "productName": "Leo",
+  "version": "1.0.0",
+  "description": "Leo - an animated, interactive desktop cat",
+  "author": "Leo",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tools/simulate.js && node tools/startup-test.js",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux --x64"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.leo.desktoppet",
+    "productName": "Leo",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "brain.js",
+      "startup.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "assets/leo-atlas.js",
+      "assets/leo-atlas.png",
+      "assets/tray.png",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "synopsis": "An interactive animated desktop cat",
+      "description": "Leo is an animated desktop pet with interactive behaviors."
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    }
+  }
+}

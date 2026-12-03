@@ -1,0 +1,34 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+out/
+release/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!**/.env.example
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+*.token
+credentials.json
+secrets.json
+secrets.*
+
+# Leo user data and personal state
+leo-memory.json
+*memory*.json
+leo-settings.json
+logs/
+*.log
+*.log.*
+*.tmp
+*.db
+*.sqlite
+*.sqlite3

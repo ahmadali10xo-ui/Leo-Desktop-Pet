@@ -1,0 +1,47 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body { cursor: grab; }              /* only ever visible while Leo is hovered; otherwise the overlay is click-through */
+body.dragging, body.dragging * { cursor: grabbing; }
+
+#leo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  will-change: transform;
+  pointer-events: none;      /* the window itself receives pointer events; the brain does the hit-testing */
+}
+
+/* A little heart drawn with CSS shapes (no emoji, no image). */
+.heart {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: #ff7aa8;
+  opacity: 0;
+  pointer-events: none;
+}
+.heart::before, .heart::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ff7aa8;
+  border-radius: 50%;
+}
+.heart::before { top: -6px; left: 0; }
+.heart::after { left: 6px; top: 0; }
+.heart.show { animation: heart-float 0.9s ease-out forwards; }
+@keyframes heart-float {
+  0%   { opacity: 0; transform: translateY(0) rotate(-45deg) scale(0.5); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-46px) rotate(-45deg) scale(1.1); }
+}
