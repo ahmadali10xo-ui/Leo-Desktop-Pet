@@ -22,7 +22,7 @@ function createStartup({ app, getPref, setPref, log, platform = process.platform
   function linuxEntryContents() {
     const executable = process.env.APPIMAGE || process.execPath;
     const quotedExecutable = '"' +
-      executable.replace(/(["\\`$])/g, '\\$1') +
+      executable.replace(/(["\\`$])/g, '\\$1').replace(/%/g, '%%') +
       '"';
 
     return [

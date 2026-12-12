@@ -25,6 +25,8 @@ ok(linuxStartup.supported(), 'supported in packaged Linux app');
 linuxStartup.reconcile();
 ok(linuxPref === true && linuxStartup.isEnabled(), 'Linux first run enables and verifies XDG autostart');
 ok(fs.readFileSync(linuxEntry, 'utf8').includes('Exec="/tmp/Leo Pet.AppImage" --autostart'), 'Linux entry quotes AppImage path with spaces');
+process.env.APPIMAGE = '/tmp/Leo 50% Pet.AppImage';
+ok(linuxStartup.set(true).ok && fs.readFileSync(linuxEntry, 'utf8').includes('Exec="/tmp/Leo 50%% Pet.AppImage" --autostart'), 'Linux entry escapes percent field codes in AppImage paths');
 ok(linuxStartup.set(false).ok && !fs.existsSync(linuxEntry), 'Linux autostart can be disabled');
 linuxStartup.reconcile();
 ok(!linuxStartup.isEnabled() && !fs.existsSync(linuxEntry), 'Linux restart preserves the disabled preference');

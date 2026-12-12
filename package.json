@@ -1,4 +1,3 @@
-
 {
   "name": "leo-desktop-pet",
   "productName": "Leo",
@@ -10,12 +9,14 @@
     "start": "electron .",
     "test": "node tools/simulate.js && node tools/startup-test.js",
     "dist": "electron-builder --win nsis --x64",
-    "dist:linux": "electron-builder --linux --x64"
+    "dist:linux": "npm run dist:linux:appimage && npm run dist:linux:deb",
+    "dist:linux:appimage": "electron-builder --linux AppImage --x64 --config.directories.output=dist/appimage",
+    "dist:linux:deb": "electron-builder --linux deb --x64 --config.directories.output=dist/deb"
   },
   "license": "MIT",
   "devDependencies": {
-    "electron": "^33.2.0",
-    "electron-builder": "^25.1.8"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.leo.desktoppet",
@@ -41,17 +42,20 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
+      "artifactName": "Leo-Setup-${version}-Windows-${arch}.${ext}",
       "icon": "assets/icon.png"
     },
     "linux": {
       "target": [
         "AppImage",
-        "deb",
-        "rpm"
+        "deb"
       ],
+      "artifactName": "Leo-${version}-Linux-${arch}.${ext}",
       "icon": "assets/icon.png",
       "category": "Utility",
       "synopsis": "An interactive animated desktop cat",
