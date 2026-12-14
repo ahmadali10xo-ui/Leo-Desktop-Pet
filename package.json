@@ -3,15 +3,17 @@
   "productName": "Leo",
   "version": "1.0.0",
   "description": "Leo - an animated, interactive desktop cat",
+  "homepage": "https://github.com/ahmadali10xo-ui/Leo-Desktop-Pet",
+  "desktopName": "Leo",
   "author": "Leo",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "node tools/simulate.js && node tools/startup-test.js",
-    "dist": "electron-builder --win nsis --x64",
+    "dist": "electron-builder --win nsis --x64 --publish never",
     "dist:linux": "npm run dist:linux:appimage && npm run dist:linux:deb",
-    "dist:linux:appimage": "electron-builder --linux AppImage --x64 --config.directories.output=dist/appimage",
-    "dist:linux:deb": "electron-builder --linux deb --x64 --config.directories.output=dist/deb"
+    "dist:linux:appimage": "electron-builder --linux AppImage --x64 --config.directories.output=dist/appimage --publish never",
+    "dist:linux:deb": "electron-builder --linux deb --x64 --config.directories.output=dist/deb --publish never"
   },
   "license": "MIT",
   "devDependencies": {
@@ -55,7 +57,9 @@
         "AppImage",
         "deb"
       ],
-      "artifactName": "Leo-${version}-Linux-${arch}.${ext}",
+      "artifactName": "Leo-${version}-Linux-x64.${ext}",
+      "maintainer": "Leo Desktop Pet maintainers <251057000+ahmadali10xo-ui@users.noreply.github.com>",
+      "syncDesktopName": true,
       "icon": "assets/icon.png",
       "category": "Utility",
       "synopsis": "An interactive animated desktop cat",
