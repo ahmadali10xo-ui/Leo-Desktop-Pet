@@ -100,8 +100,32 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      - name: Validate release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          files=(
+            "release-assets/Leo-Setup-${version}-Windows-x64.exe"
+            "release-assets/appimage/Leo-${version}-Linux-x64.AppImage"
+            "release-assets/deb/Leo-${version}-Linux-x64.deb"
+          )
+          for file in "${files[@]}"; do
+            if [[ ! -s "$file" ]]; then
+              echo "::error::Missing or empty release asset: $file"
+              exit 1
+            fi
+            size=$(stat -c '%s' "$file")
+            checksum=$(sha256sum "$file" | awk '{print $1}')
+            printf 'Release asset: %s | size: %s bytes | SHA256: %s\n' "$file" "$size" "$checksum"
+          done
+
       - name: Publish GitHub Release assets
         uses: softprops/action-gh-release@v2
         with:
-          files: release-assets/*
+          files: |
+            release-assets/Leo-Setup-*-Windows-x64.exe
+            release-assets/appimage/Leo-*-Linux-x64.AppImage
+            release-assets/deb/Leo-*-Linux-x64.deb
           fail_on_unmatched_files: true
+          overwrite_files: false
